@@ -157,7 +157,11 @@ return [
                 'en' => ['Laravel 8', 'PHP', 'MySQL', 'AdminLTE', 'Bootstrap'],
                 'tr' => ['Laravel 8', 'PHP', 'MySQL', 'AdminLTE', 'Bootstrap'],
             ],
-            'cover_image' => 'dpu-shop.webp',
+            'images' => [
+                'desktop' => ['dpu-shop-desktop-1.webp', 'dpu-shop-desktop-2.webp'],
+                'tablet' => ['dpu-shop-tablet-1.webp', 'dpu-shop-tablet-2.webp'],
+                'mobile' => ['dpu-shop-mobile-1.webp', 'dpu-shop-mobile-2.webp'],
+            ],
             'source_url' => 'https://github.com/MainAlashram/dpu-shop-management',
             'source_label' => [
                 'ar' => 'معاينة إدارة المنتجات وربطها بالصلاحيات (RBAC)',
