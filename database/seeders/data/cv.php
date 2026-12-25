@@ -134,7 +134,7 @@ return [
             ],
             'images' => [
                 'desktop' => ['futurebuilders-v2-desktop-1.webp', 'futurebuilders-v2-desktop-2.webp', 'futurebuilders-v2-desktop-3.webp'],
-                'mobile' => ['futurebuilders-v2-mobile-1.webp', 'futurebuilders-v2-mobile-2.webp', 'futurebuilders-v2-mobile-3.webp'],
+                'tablet' => ['futurebuilders-v2-tablet-1.webp', 'futurebuilders-v2-tablet-2.webp'],
             ],
             'source_url' => 'https://github.com/MainAlashram/FutureBuilders-University-Portal',
             'source_label' => [
@@ -235,6 +235,10 @@ return [
             ],
             'tags' => ['ar' => ['MERN Stack'], 'en' => ['MERN Stack'], 'tr' => ['MERN Stack']],
             'cover_image' => 'futurebuilders-v1.webp',
+            'images' => [
+                'desktop' => ['futurebuilders-v1-desktop-1.webp', 'futurebuilders-v1-desktop-2.webp', 'futurebuilders-v1-desktop-3.webp'],
+                'mobile' => ['futurebuilders-v1-mobile-1.webp', 'futurebuilders-v1-mobile-2.webp', 'futurebuilders-v1-mobile-3.webp'],
+            ],
             'source_url' => 'https://github.com/MainAlashram/mern-educational-auth',
             'source_label' => [
                 'ar' => 'معاينة نظام الدخول بعد إعادة بنائه (bcrypt وJWT)',
