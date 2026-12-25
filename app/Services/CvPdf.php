@@ -191,9 +191,14 @@ class CvPdf
                 return [$html, $pdf];
             })->all();
         } finally {
-            // On Windows the browser may hold its profile for a moment after it has ended.
-            // على ويندوز قد يُبقي المتصفح ملفاته مفتوحة للحظة بعد إغلاقه، لذلك تتكرر المحاولة
-            retry(10, fn () => File::deleteDirectory($workspace) || ! File::exists($workspace) ?: throw new RuntimeException("Could not delete {$workspace}"), 300);
+            // On Windows the browser may hold a file for a moment after it has ended, and deleteDirectory() does not say so.
+            // So the folder itself is checked, and tried again. If it stays after all, the log tells it and the files are kept.
+            // على ويندوز قد يُبقي المتصفح ملفًا مفتوحًا للحظة بعد إغلاقه، وأمر الحذف لا يخبرنا بذلك
+            // لذلك نتحقق من المجلد نفسه ونعيد المحاولة، وإن بقي يُكتب ذلك في السجل ولا تضيع الملفات
+            rescue(fn () => retry(10, function () use ($workspace) {
+                File::deleteDirectory($workspace);
+                throw_if(File::exists($workspace), RuntimeException::class, "Could not delete {$workspace}");
+            }, 300));
         }
     }
 

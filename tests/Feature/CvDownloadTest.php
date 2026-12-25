@@ -8,10 +8,35 @@ use App\Models\Project;
 use App\Models\SiteSetting;
 use App\Services\CvPdf;
 use Filament\Facades\Filament;
+use Illuminate\Filesystem\Filesystem;
+use Illuminate\Process\PendingProcess;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Sleep;
+use Illuminate\Support\Str;
 use Livewire\Livewire;
 
 $needsBuild = fn () => ! file_exists(public_path('build/manifest.json'));
+
+// A stand-in for the browser. It writes the file it was asked for, and tells which temporary folder was used.
+// بديل عن المتصفح يكتب الملف المطلوب منه، ويخبرنا بالمجلد المؤقت المستخدم
+$fakeBrowser = function (): Closure {
+    $workspace = null;
+    config(['services.cv.browser' => __FILE__]);
+
+    Process::fake(function (PendingProcess $process) use (&$workspace) {
+        $workspace = $process->environment['TEMP'];
+        File::put(Str::after(collect($process->command)->first(fn ($part) => str_starts_with($part, '--print-to-pdf=')), '='), '%PDF-1.7');
+
+        return Process::result();
+    });
+
+    return function () use (&$workspace) {
+        return $workspace;
+    };
+};
 
 beforeEach(function () {
     Storage::fake('public');
@@ -61,6 +86,35 @@ it('creates a PDF in every language and replaces the old files', function () {
         ->and(Storage::disk('public')->allFiles('cv'))->toEqualCanonicalizing(array_values($second))
         ->and(glob(storage_path('framework/cv-*')))->toBe([]);
 })->skip(fn () => $needsBuild() || ! app(CvPdf::class)->isAvailable(), 'Needs npm run build and Chrome or Edge');
+
+it('deletes its temporary folder, even when the browser holds a file a moment longer', function () use ($fakeBrowser) {
+    $workspace = $fakeBrowser();
+    Sleep::fake();
+
+    // The first answer is the one from Windows: true, although the folder is still there.
+    // الجواب الأول كما يحدث على ويندوز: نجاح مع أن المجلد ما زال موجودًا
+    File::partialMock()->shouldReceive('deleteDirectory')->andReturnUsing(
+        fn () => true,
+        fn (string $directory) => (new Filesystem)->deleteDirectory($directory),
+    );
+
+    app(CvPdf::class)->generate();
+
+    expect($workspace())->toBeString()->not->toBeDirectory();
+})->skip($needsBuild, 'Needs npm run build');
+
+it('keeps the finished files when its temporary folder cannot be deleted', function () use ($fakeBrowser) {
+    $workspace = $fakeBrowser();
+    Sleep::fake();
+    Exceptions::fake();
+    File::partialMock()->shouldReceive('deleteDirectory')->andReturnTrue();
+
+    $files = app(CvPdf::class)->generate();
+    (new Filesystem)->deleteDirectory($workspace());
+
+    expect(Storage::disk('public')->allFiles('cv'))->toEqualCanonicalizing(array_values($files));
+    Exceptions::assertReported(fn (RuntimeException $exception) => str_contains($exception->getMessage(), $workspace()));
+})->skip($needsBuild, 'Needs npm run build');
 
 it('tells the owner in the panel when the files fell behind the content', function () {
     Filament::setCurrentPanel('admin');
