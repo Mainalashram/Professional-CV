@@ -224,6 +224,12 @@ return [
             ],
             'tags' => ['ar' => ['MERN Stack'], 'en' => ['MERN Stack'], 'tr' => ['MERN Stack']],
             'cover_image' => 'futurebuilders-v1.webp',
+            'source_url' => 'https://github.com/MainAlashram/mern-educational-auth',
+            'source_label' => [
+                'ar' => 'معاينة نظام الدخول بعد إعادة بنائه (bcrypt وJWT)',
+                'en' => 'View the rebuilt login system (bcrypt and JWT)',
+                'tr' => 'Yeniden yazılan giriş sistemini incele (bcrypt ve JWT)',
+            ],
             'note' => ['ar' => 'جزء من تطور المشروع', 'en' => 'Part of the project’s evolution', 'tr' => 'Projenin gelişim sürecinin bir parçası'],
             'is_featured' => false,
         ],
