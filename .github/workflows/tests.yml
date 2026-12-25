@@ -1,0 +1,38 @@
+# GitHub runs these steps after every upload: it builds the site, checks the style of the code and runs all tests.
+# On your own computer this file does nothing.
+# ينفّذ جيت هاب هذه الخطوات بعد كل رفع: يبني الموقع ويفحص شكل الكود ويشغّل كل الاختبارات
+# وعلى جهازك لا يعمل هذا الملف شيئًا
+
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: exif, gd, intl, pdo_sqlite, zip
+          coverage: none
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: vendor/bin/pint --test
+      - run: php artisan test

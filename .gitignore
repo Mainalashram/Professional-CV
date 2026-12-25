@@ -1,0 +1,37 @@
+# Personal files, databases, logs and secrets
+# ملفات شخصية وقواعد بيانات وسجلات وأسرار، لا تُرفع مع المشروع
+*.docx
+*.log
+*.sql
+.DS_Store
+.env
+.env.backup
+.env.production
+/auth.json
+/docs/PLAN.md
+/storage/*.key
+/storage/pail
+Thumbs.db
+~$*
+
+# Made by a command, so every computer makes its own copy
+# ملفات تُنشأ بأمر، فكل جهاز ينشئ نسخته
+/node_modules
+/public/build
+/public/css/filament
+/public/fonts-manifest.dev.json
+/public/fonts/filament
+/public/hot
+/public/js/filament
+/public/storage
+/vendor
+
+# Settings of editors and tools on this computer
+# إعدادات المحررات والأدوات على هذا الجهاز
+.phpactor.json
+.phpunit.result.cache
+/.*/
+!/.github/
+_ide_helper.php
+Homestead.json
+Homestead.yaml

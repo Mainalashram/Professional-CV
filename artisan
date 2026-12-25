@@ -1,0 +1,23 @@
+#!/usr/bin/env php
+<?php
+
+// The door for commands: php artisan ...
+// باب الأوامر التي تُكتب في الطرفية
+
+use Illuminate\Foundation\Application;
+use Symfony\Component\Console\Input\ArgvInput;
+
+define('LARAVEL_START', microtime(true));
+
+// Register the Composer autoloader...
+// تجهيز المكتبات
+require __DIR__.'/vendor/autoload.php';
+
+// Bootstrap Laravel and handle the command...
+// تشغيل لارافيل وتنفيذ الأمر
+/** @var Application $app */
+$app = require_once __DIR__.'/bootstrap/app.php';
+
+$status = $app->handleCommand(new ArgvInput);
+
+exit($status);

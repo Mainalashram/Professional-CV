@@ -1,0 +1,8 @@
+/*
+ * Served from the site itself. Shared by the site, the admin panel and the PDF.
+ * Cairo is for text in Arabic and Latin letters, JetBrains Mono for code, numbers and technical names.
+ * الخطوط محفوظة في الموقع نفسه، ويستخدمها الموقع ولوحة التحكم وملف السيرة
+ * الخط الأول للنصوص، والثاني للكود والأرقام وأسماء التقنيات
+ */
+@import '@fontsource-variable/cairo';
+@import '@fontsource-variable/jetbrains-mono';

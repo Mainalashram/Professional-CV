@@ -1,0 +1,425 @@
+/* The A4 CV. Colours come from the page itself (App\Support\Theme), and the fonts are embedded next to this file.
+   After a change here run "php artisan cv:pdf".
+   تصميم ملف السيرة، وألوانه من إعدادات الموقع، والخطوط موضوعة داخل الصفحة
+   بعد أي تعديل هنا أنشئ ملفات السيرة من جديد، بالأمر أو من زر إعدادات الموقع */
+
+@page {
+    size: A4;
+    margin: 0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --mono: 'JetBrains Mono Variable', 'Cairo Variable', monospace;
+    --side: 67mm;
+    --muted: color-mix(in srgb, var(--ink) 78%, var(--paper));
+    --line: color-mix(in srgb, var(--ink) 16%, var(--paper));
+}
+
+html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Cairo Variable', sans-serif;
+    font-size: 9pt;
+    line-height: 1.6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* Arabic letters are smaller than Latin ones of the same size.
+   الحروف العربية أصغر من اللاتينية عند المقاس نفسه */
+html:lang(ar) {
+    font-size: 9.6pt;
+}
+
+body {
+    width: 210mm;
+    margin-inline: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+strong {
+    font-weight: 700;
+}
+
+/* The first page: a dark side column and a light main column
+   الصفحة الأولى: عمود جانبي داكن وعمود رئيسي فاتح */
+.sheet {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--side) minmax(0, 1fr);
+    min-height: 297mm;
+}
+
+.sheet::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: var(--side);
+    height: 100%;
+    background: var(--ink);
+}
+
+@media print {
+    /* However many pages the content takes, the dark column goes down to the end of the last one.
+       مهما كان عدد الصفحات، يصل العمود الداكن إلى نهاية آخر صفحة */
+    .sheet::before {
+        height: round(up, 100%, 297mm);
+    }
+}
+
+/* The name comes first for whoever reads the text of the file, person or program. The side column only looks first.
+   الاسم يأتي أولًا لمن يقرأ نص الملف، شخصًا كان أو برنامجًا، والعمود الجانبي أول بالشكل فقط */
+main {
+    grid-area: 1 / 2;
+}
+
+aside {
+    grid-area: 1 / 1;
+    color: var(--paper);
+}
+
+/* When something continues on another page, it keeps its distance from the edge there too.
+   إذا امتد شيء إلى صفحة أخرى فإنه يحافظ على المسافة من الحافة هناك أيضًا */
+main,
+aside,
+.portfolio {
+    padding: 13mm 9mm;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+aside {
+    padding-inline: 8mm;
+}
+
+/* First page, main column
+   الصفحة الأولى، العمود الرئيسي */
+
+h1 {
+    font-size: 29pt;
+    font-weight: 850;
+    line-height: 1.15;
+}
+
+h1:not(:lang(ar)) {
+    letter-spacing: -0.03em;
+}
+
+.headline {
+    margin-block-start: 1mm;
+    color: var(--accent-on-paper);
+    font-size: 11.5pt;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+section {
+    margin-block-start: 6.5mm;
+}
+
+h2 {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    margin-block-end: 2.4mm;
+    font-size: 12pt;
+    font-weight: 800;
+    line-height: 1.4;
+    break-after: avoid;
+}
+
+:is(main, .portfolio) h2::after {
+    content: '';
+    flex: 1;
+    height: 0.3mm;
+    background: var(--line);
+}
+
+h3 {
+    font-size: 10.3pt;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.entry,
+.project {
+    break-inside: avoid;
+}
+
+.entry + .entry {
+    margin-block-start: 3.6mm;
+}
+
+.entry-short + .entry-short {
+    margin-block-start: 1.6mm;
+}
+
+.entry-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 5mm;
+}
+
+.period {
+    flex: none;
+    padding: 0.1mm 2.2mm;
+    border-radius: 1mm;
+    background: color-mix(in srgb, var(--accent) 16%, var(--paper));
+    color: var(--accent-on-paper);
+    font-family: var(--mono);
+    font-size: 7.8pt;
+    font-weight: 700;
+}
+
+.entry-meta {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.text {
+    color: var(--muted);
+}
+
+.text strong {
+    color: var(--ink);
+}
+
+.text > * + *,
+.entry-meta + .text {
+    margin-block-start: 1.2mm;
+}
+
+.text li {
+    position: relative;
+    padding-inline-start: 4mm;
+}
+
+.text li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0.3mm;
+    inset-block-start: 0.72em;
+    width: 1.9mm;
+    height: 0.5mm;
+    background: var(--accent);
+}
+
+/* First page, side column
+   الصفحة الأولى، العمود الجانبي */
+
+.photo {
+    display: block;
+    width: 100%;
+    height: 57mm;
+    border-radius: 3mm;
+    background: linear-gradient(200deg, var(--accent), color-mix(in srgb, var(--accent) 22%, var(--ink)) 78%);
+    object-fit: cover;
+    object-position: 50% 0;
+}
+
+aside section {
+    margin-block-start: 7mm;
+    break-inside: avoid;
+}
+
+aside h2 {
+    color: var(--accent-on-ink);
+    font-size: 11pt;
+}
+
+aside :is(.contact, .skills, .languages) {
+    display: grid;
+    gap: 2mm;
+}
+
+.contact li {
+    display: flex;
+    align-items: center;
+    gap: 2.4mm;
+    font-size: 8.5pt;
+    overflow-wrap: anywhere;
+}
+
+.icon {
+    flex: none;
+    width: 3.7mm;
+    height: 3.7mm;
+    color: var(--accent-on-ink);
+}
+
+.skills li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.9mm 2mm;
+    font-size: 8.4pt;
+    line-height: 1.45;
+}
+
+.skills span {
+    text-wrap: balance;
+}
+
+.skills bdi {
+    align-self: end;
+    color: var(--accent-on-ink);
+    font-family: var(--mono);
+    font-size: 7.6pt;
+    font-weight: 700;
+}
+
+.skills svg {
+    grid-column: 1 / -1;
+    width: 100%;
+    fill: color-mix(in srgb, var(--paper) 20%, var(--ink));
+}
+
+.skills .filled {
+    fill: var(--accent);
+}
+
+[dir='rtl'] .skills svg {
+    transform: scaleX(-1);
+}
+
+.technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4mm;
+}
+
+.technologies li {
+    padding: 0.4mm 2mm;
+    border: 0.25mm solid color-mix(in srgb, var(--paper) 28%, var(--ink));
+    border-radius: 1mm;
+    font-family: var(--mono);
+    font-size: 7.5pt;
+    font-weight: 600;
+}
+
+.languages li {
+    display: flex;
+    justify-content: space-between;
+    gap: 3mm;
+}
+
+.languages span {
+    color: color-mix(in srgb, var(--paper) 78%, var(--ink));
+    font-size: 8.4pt;
+}
+
+/* Second page: the projects
+   الصفحة الثانية: المشاريع */
+
+.portfolio {
+    padding-inline: 13mm;
+    break-before: page;
+}
+
+/* Pages can get separated, so this one carries the name too.
+   قد تنفصل الأوراق عن بعضها، لذلك يُكتب الاسم هنا أيضًا */
+.portfolio-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6mm;
+    margin: -13mm -13mm 8mm;
+    padding: 3.4mm 13mm;
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.portfolio-head strong {
+    font-size: 11pt;
+    font-weight: 800;
+}
+
+.portfolio-head span {
+    color: var(--accent-on-ink);
+    font-weight: 650;
+}
+
+.portfolio h2 {
+    margin-block-end: 3.2mm;
+}
+
+.portfolio-head + section {
+    margin-block-start: 0;
+}
+
+.portfolio-head + section h2 {
+    font-size: 15pt;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+}
+
+.project {
+    display: flex;
+    flex-direction: column;
+    gap: 1mm;
+    padding: 3.8mm 4.8mm;
+    border: 0.3mm solid var(--line);
+    border-radius: 2.4mm;
+}
+
+/* The main project takes the whole width, and so does one that would stand alone in its row.
+   المشروع الأول يأخذ العرض كله، وكذلك المشروع الذي يبقى وحده في سطره */
+.portfolio-head + section .project:is(:first-child, :last-child:nth-child(even)),
+.portfolio > section + section .project:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.portfolio-head + section .project:first-child {
+    border-color: var(--accent);
+}
+
+.portfolio-head + section .project:first-child ul {
+    columns: 2;
+    column-gap: 7mm;
+}
+
+.project li {
+    break-inside: avoid;
+}
+
+.tags {
+    color: var(--accent-on-paper);
+    font-family: var(--mono);
+    font-size: 7.6pt;
+    font-weight: 650;
+}
+
+.project-link {
+    display: flex;
+    align-items: center;
+    gap: 1.6mm;
+    margin-block-start: auto;
+    padding-block-start: 1.4mm;
+    font-family: var(--mono);
+    font-size: 7.4pt;
+    font-weight: 600;
+}
+
+.project-link .icon {
+    color: var(--accent-on-paper);
+}
