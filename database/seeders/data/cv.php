@@ -132,7 +132,10 @@ return [
                 'en' => ['Laravel', 'React', 'Node.js', 'Express', 'MongoDB'],
                 'tr' => ['Laravel', 'React', 'Node.js', 'Express', 'MongoDB'],
             ],
-            'cover_image' => 'futurebuilders-v2.webp',
+            'images' => [
+                'desktop' => ['futurebuilders-v2-desktop-1.webp', 'futurebuilders-v2-desktop-2.webp', 'futurebuilders-v2-desktop-3.webp'],
+                'mobile' => ['futurebuilders-v2-mobile-1.webp', 'futurebuilders-v2-mobile-2.webp', 'futurebuilders-v2-mobile-3.webp'],
+            ],
             'source_url' => 'https://github.com/MainAlashram/FutureBuilders-University-Portal',
             'source_label' => [
                 'ar' => 'استعراض تطوّر المشروع على GitHub',
