@@ -135,6 +135,7 @@ return [
             'images' => [
                 'desktop' => ['futurebuilders-v2-desktop-1.webp', 'futurebuilders-v2-desktop-2.webp', 'futurebuilders-v2-desktop-3.webp'],
                 'tablet' => ['futurebuilders-v2-tablet-1.webp', 'futurebuilders-v2-tablet-2.webp'],
+                'mobile' => ['futurebuilders-v2-mobile-1.webp', 'futurebuilders-v2-mobile-2.webp'],
             ],
             'source_url' => 'https://github.com/MainAlashram/FutureBuilders-University-Portal',
             'source_label' => [
